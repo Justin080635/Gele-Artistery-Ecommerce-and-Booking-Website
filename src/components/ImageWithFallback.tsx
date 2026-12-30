@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Crown, Sparkles, ShoppingBag, User, BookOpen, Award, Image } from 'lucide-react';
+import { resolveAssetUrl } from '../assets/images';
 
 interface ImageWithFallbackProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src?: string;
@@ -37,10 +38,12 @@ export default function ImageWithFallback({
     return () => window.removeEventListener('fg_toggle_image_guide', handleToggle);
   }, []);
 
+  const resolvedSrc = resolveAssetUrl(src);
+
   // Reset error state when src changes
   useEffect(() => {
     setHasError(false);
-  }, [src]);
+  }, [resolvedSrc]);
 
   const renderGuideOverlay = () => {
     if (!showGuide) return null;
@@ -69,7 +72,7 @@ export default function ImageWithFallback({
     );
   };
 
-  if (hasError || !src) {
+  if (hasError || !resolvedSrc) {
     // Beautiful cultural-infused fallback placeholder with luxurious gold & emerald colors
     return (
       <div 
@@ -122,7 +125,7 @@ export default function ImageWithFallback({
   return (
     <div className={`relative ${className} overflow-hidden`}>
       <img
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         className="w-full h-full object-cover"
         onError={() => setHasError(true)}

@@ -13,6 +13,7 @@ import {
   Legend
 } from 'recharts';
 import { Product, Service, PromoBanner, BlogPost, GalleryItem, SiteImages, Testimonial } from '../types';
+import { LOCAL_IMAGES, resolveAssetUrl } from '../assets/images';
 import { fetchOrdersFromFirestore, OrderRecord, saveProductToFirestore, deleteProductFromFirestore, fetchProductsFromFirestore, saveArticleToFirestore, deleteArticleFromFirestore, fetchArticlesFromFirestore, saveServicesToFirestore, savePromoBannerToFirestore, saveGalleryItemToFirestore, deleteGalleryItemFromFirestore, fetchGalleryFromFirestore, saveSiteImagesToFirestore, fetchSiteImagesFromFirestore, compressImage, saveTestimonialToFirestore, deleteTestimonialFromFirestore, fetchTestimonialsFromFirestore, exportOrdersToCSV } from '../firebase';
 
 interface AdminDashboardProps {
@@ -41,7 +42,7 @@ interface AdminDashboardProps {
 // ==========================================
 // Admin password is read dynamically from:
 // 1. localStorage (if admin changed it in dashboard)
-// 2. import.meta.env.VITE_ADMIN_PASSWORD (set in Netlify environment variables)
+// 2. import.meta.env.VITE_ADMIN_PASSWORD (set in Vercel / Netlify environment variables)
 // 3. Fallback default password
 const DEFAULT_ADMIN_PASSWORD = "fabulous2026"; 
 
@@ -2664,7 +2665,7 @@ export default function AdminDashboard({
                             <label className="text-xs font-bold text-zinc-700 block mb-2">Live Preview Frame</label>
                             <div className="aspect-[4/5] rounded-2xl overflow-hidden border border-zinc-200 shadow-md relative bg-zinc-900 group">
                               <img
-                                src={siteImagesForm.heroImage || '/src/assets/images/gele_by_him_1784695959540.jpg'}
+                                src={resolveAssetUrl(siteImagesForm.heroImage) || LOCAL_IMAGES.geleByHim}
                                 alt="Hero live preview"
                                 className="w-full h-full object-cover"
                                 onError={(e) => {
@@ -2831,7 +2832,7 @@ export default function AdminDashboard({
                             <label className="text-xs font-bold text-zinc-700 block mb-2">Academy Banner Preview</label>
                             <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-zinc-200 shadow-md relative bg-zinc-900">
                               <img
-                                src={siteImagesForm.academyBanner || '/src/assets/images/tutor_and_models_1784637118947.jpg'}
+                                src={resolveAssetUrl(siteImagesForm.academyBanner) || LOCAL_IMAGES.tutorAndModels}
                                 alt="Academy banner preview"
                                 className="w-full h-full object-cover"
                                 onError={(e) => {

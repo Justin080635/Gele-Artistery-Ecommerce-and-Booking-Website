@@ -1,4 +1,5 @@
 import { Service, Product, Testimonial, GalleryItem, BlogPost, FAQItem } from '../types';
+import { LOCAL_IMAGES } from '../assets/images';
 
 export const INITIAL_SERVICES: Service[] = [
   {
@@ -197,7 +198,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     id: 'g6',
     category: 'training',
     title: 'Hands-on Gele-Tying Masterclass (Blue Gele)',
-    image: '/src/assets/images/tutor_teaching_blue_1784637098304.jpg'
+    image: LOCAL_IMAGES.tutorTeachingBlue
   },
   {
     id: 'g7',
@@ -215,25 +216,25 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     id: 'g9',
     category: 'training',
     title: 'Finished Models Showcase (Green & Blue)',
-    image: '/src/assets/images/tutor_and_models_1784637118947.jpg'
+    image: LOCAL_IMAGES.tutorAndModels
   },
   {
     id: 'g10',
     category: 'training',
     title: 'Gele Artistry Hands-on Training (Green Gele)',
-    image: '/src/assets/images/tutor_teaching_green_1784637134935.jpg'
+    image: LOCAL_IMAGES.tutorTeachingGreen
   },
   {
     id: 'g11',
     category: 'training',
     title: '2-Week Gele Professional Masterclass Flyer',
-    image: '/src/assets/images/academy_flyer_1784637074409.jpg'
+    image: LOCAL_IMAGES.academyFlyer
   },
   {
     id: 'g12',
     category: 'training',
     title: 'GELE by Him — 2 Weeks Gele Training Masterclass Poster',
-    image: '/src/assets/images/gele_by_him_1784695959540.jpg'
+    image: LOCAL_IMAGES.geleByHim
   }
 ];
 

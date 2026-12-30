@@ -28,30 +28,31 @@ import {
   BRAND_STORY 
 } from './data/initialData';
 import { Product, Service, PromoBanner, GalleryItem, BlogPost, FAQItem, Testimonial } from './types';
+import { LOCAL_IMAGES } from './assets/images';
 
 const ACADEMY_GALLERY = [
   {
-    src: '/src/assets/images/gele_by_him_1784695959540.jpg',
+    src: LOCAL_IMAGES.geleByHim,
     alt: 'GELE by Him - 2 Weeks Gele Training Masterclass Poster',
     badge: 'GELE by Him'
   },
   {
-    src: '/src/assets/images/academy_flyer_1784637074409.jpg',
+    src: LOCAL_IMAGES.academyFlyer,
     alt: 'Fabulous Gele Academy Professional 2-Week Masterclass Flyer',
     badge: 'Official Flyer'
   },
   {
-    src: '/src/assets/images/tutor_teaching_blue_1784637098304.jpg',
+    src: LOCAL_IMAGES.tutorTeachingBlue,
     alt: 'Physical Hands-on Training Session with Tutor (Blue Gele)',
     badge: 'Tutor in Action'
   },
   {
-    src: '/src/assets/images/tutor_teaching_green_1784637134935.jpg',
+    src: LOCAL_IMAGES.tutorTeachingGreen,
     alt: 'Artisan Gele Wrapping Techniques Training (Green Gele)',
     badge: 'Step-by-Step'
   },
   {
-    src: '/src/assets/images/tutor_and_models_1784637118947.jpg',
+    src: LOCAL_IMAGES.tutorAndModels,
     alt: 'Masterclass Finished Models Showcase',
     badge: 'Student Success'
   }
@@ -96,10 +97,10 @@ export default function App() {
   const [siteImages, setSiteImages] = useState<SiteImages>(() => {
     const saved = localStorage.getItem('fabulous_site_images');
     return saved ? JSON.parse(saved) : {
-      heroImage: '/src/assets/images/gele_by_him_1784695959540.jpg',
+      heroImage: LOCAL_IMAGES.geleByHim,
       heroBadgeText: 'Master Artisan Showcase',
       artistPortrait: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=800',
-      academyBanner: '/src/assets/images/tutor_and_models_1784637118947.jpg',
+      academyBanner: LOCAL_IMAGES.tutorAndModels,
       testimonialBanner: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&q=80&w=800'
     };
   });
@@ -567,7 +568,7 @@ export default function App() {
                 >
                   <div className="aspect-[4/5] rounded-3xl overflow-hidden border border-brand-gold/30 shadow-2xl relative bg-zinc-900 group">
                     <ImageWithFallback 
-                      src={siteImages.heroImage || "/src/assets/images/gele_by_him_1784695959540.jpg"} 
+                      src={siteImages.heroImage || LOCAL_IMAGES.geleByHim} 
                       alt="Fabulous Gele Artistry Masterpiece" 
                       iconType="crown"
                       className="w-full h-full object-cover opacity-95 group-hover:scale-105 transition-transform duration-700"

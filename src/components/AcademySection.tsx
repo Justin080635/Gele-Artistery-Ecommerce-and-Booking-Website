@@ -6,6 +6,7 @@ import {
   BookOpen, ChevronRight, MessageCircle, AlertTriangle
 } from 'lucide-react';
 import ImageWithFallback from './ImageWithFallback';
+import { LOCAL_IMAGES } from '../assets/images';
 
 interface AcademySectionProps {
   onRegister: (tierName?: string) => void;
@@ -13,27 +14,27 @@ interface AcademySectionProps {
 
 const ACADEMY_GALLERY_IMAGES = [
   {
-    src: '/src/assets/images/gele_by_him_1784695959540.jpg',
+    src: LOCAL_IMAGES.geleByHim,
     alt: 'GELE by Him - 2 Weeks Gele Training Masterclass Poster',
     badge: 'GELE by Him'
   },
   {
-    src: '/src/assets/images/academy_flyer_1784637074409.jpg',
+    src: LOCAL_IMAGES.academyFlyer,
     alt: 'Fabulous Gele Academy Professional 2-Week Masterclass Flyer',
     badge: 'Official Flyer'
   },
   {
-    src: '/src/assets/images/tutor_teaching_blue_1784637098304.jpg',
+    src: LOCAL_IMAGES.tutorTeachingBlue,
     alt: 'Physical Hands-on Training Session with Tutor (Blue Gele)',
     badge: 'Tutor in Action'
   },
   {
-    src: '/src/assets/images/tutor_teaching_green_1784637134935.jpg',
+    src: LOCAL_IMAGES.tutorTeachingGreen,
     alt: 'Artisan Gele Wrapping Techniques Training (Green Gele)',
     badge: 'Step-by-Step'
   },
   {
-    src: '/src/assets/images/tutor_and_models_1784637118947.jpg',
+    src: LOCAL_IMAGES.tutorAndModels,
     alt: 'Masterclass Finished Models Showcase',
     badge: 'Student Success'
   }
@@ -56,7 +57,7 @@ export default function AcademySection({ onRegister }: AcademySectionProps) {
       >
         <div className="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-transparent z-10" />
         <ImageWithFallback 
-          src="/src/assets/images/tutor_and_models_1784637118947.jpg" 
+          src={LOCAL_IMAGES.tutorAndModels} 
           alt="Fabulous Gele Academy Banner"
           className="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay"
         />
